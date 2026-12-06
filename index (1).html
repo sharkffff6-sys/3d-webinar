@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zayka Kitchen — Delicious Food, Delivered Fresh</title>
+<meta name="description" content="Freshly prepared, hygienic, flavour-packed meals delivered to your doorstep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#8b1e16; --amber:#f4a62a; --cream:#fff5e6; --cream-2:#f9ebdd;
+  --border:#e2d5c3; --input-border:#cec5b7; --ink:#242424; --muted:#5c5549;
+  --pale:#ffedea; --pale-amber:#ffeedd; --footer-muted:#b2aa9d; --wa:#15803d;
+  --shadow-sm:0 1px 1px rgba(0,0,0,.05);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9999px;font-family:'Inter',sans-serif;font-weight:600;font-size:16px;line-height:24px;padding:12px 24px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:#741811}
+.btn-secondary{background:#fff;color:var(--primary);border-color:var(--primary);padding:13px 25px}
+.btn-amber{background:var(--amber);color:var(--ink);padding:14px 32px;box-shadow:var(--shadow-sm)}
+.btn-white{background:#fff;color:var(--ink);padding:12px 32px;box-shadow:var(--shadow-md)}
+.btn-full{width:100%}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand-mark{width:40px;height:40px;border-radius:9999px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center}
+.brand-mark .ico{width:20px;height:20px}
+.brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;line-height:28px;letter-spacing:-.5px}
+.nav-links{display:flex;gap:24px;font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px}
+.nav-links a:hover{color:var(--primary)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;width:44px;height:44px;border-radius:9999px;border:1px solid var(--border);background:#fff;cursor:pointer;align-items:center;justify-content:center;color:var(--ink)}
+.hamburger .ico{width:22px;height:22px}
+.mobile-menu{display:none;border-top:1px solid var(--border);background:#fff;padding:8px 24px 16px}
+.mobile-menu a{display:block;padding:12px 0;font-weight:600;font-size:15px;border-bottom:1px solid var(--border)}
+.mobile-menu a:last-child{border-bottom:0}
+.mobile-menu.open{display:block}
+
+/* Hero */
+.hero{padding:80px 88px}
+.hero-grid,.form-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;max-width:1104px;margin:0 auto}
+.hero-copy{grid-column:1/span 6;align-self:center;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--pale-amber);border:1px solid var(--amber);border-radius:9999px;padding:7px 15px}
+.pill .ico{width:14px;height:14px;color:var(--primary)}
+.pill span.t{font-weight:600;font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:#2a1800}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:52px;line-height:60px;letter-spacing:-1px}
+.lead{font-size:18px;line-height:28px;color:var(--muted);max-width:540px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.trust{width:100%;border-top:1px solid var(--border);padding-top:17px;display:flex;flex-wrap:wrap;gap:16px 24px}
+.trust-item{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px}
+.icon-circle{width:32px;height:32px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:var(--primary);flex:none}
+.bg-pale{background:var(--pale)}
+.bg-amberpale{background:var(--pale-amber)}
+.hero-photo{grid-column:7/span 6;align-self:center;position:relative;background:#fff;border:1px solid var(--border);border-radius:24px;padding:1px;box-shadow:var(--shadow-lg);overflow:hidden}
+.photo{aspect-ratio:4/3;width:100%;border-radius:23px;background:
+  radial-gradient(circle at 28% 32%,#f7c46a 0 9%,transparent 10%),
+  radial-gradient(circle at 62% 58%,#d98a2b 0 14%,transparent 15%),
+  radial-gradient(circle at 44% 70%,#a8321f 0 11%,transparent 12%),
+  linear-gradient(135deg,#f9d9a0,#e9a45a 55%,#b3541f);
+  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55)}
+.photo .ico{width:72px;height:72px;stroke-width:1.5}
+.badge{position:absolute;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--border);border-radius:9999px;padding:9px 15px;font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px;box-shadow:var(--shadow-md)}
+.badge .ico{color:var(--primary)}
+.badge-1{left:16px;top:16px}
+.badge-2{right:16px;bottom:16px}
+
+/* Section head */
+.section-head{max-width:672px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:16px}
+h2.title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:36px;line-height:44px;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:16px;line-height:24px}
+
+/* Stats */
+.stats{background:var(--cream-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:81px 64px}
+.stats .wrap,.reviews .wrap{display:flex;flex-direction:column;gap:32px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:25px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-icon{width:48px;height:48px;border-radius:9999px;background:var(--pale-amber);display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:40px;line-height:48px;letter-spacing:-.75px}
+.stat-label{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:16px;line-height:24px;color:var(--muted)}
+.note{text-align:center;font-size:14px;line-height:20px;color:var(--muted)}
+
+/* Form section */
+.form-sec{padding:80px 88px}
+.form-left{grid-column:1/span 5;padding-top:16px;display:flex;flex-direction:column;gap:24px;align-self:start}
+.form-left .lead{max-width:none}
+.benefits{display:flex;flex-direction:column;gap:16px}
+.benefit{display:flex;align-items:center;gap:16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:16px;line-height:24px}
+.benefit .icon-circle{width:40px;height:40px}
+.card{grid-column:6/span 7;align-self:start;background:#fff;border:1px solid var(--border);border-radius:24px;padding:33px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:24px}
+.card h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:24px;line-height:32px;letter-spacing:-.25px}
+.card .small{font-size:14px;line-height:20px;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px}
+.field input{width:100%;background:#fff;border:1px solid var(--input-border);border-radius:12px;padding:15px 17px;font-family:'Inter',sans-serif;font-size:16px;line-height:normal;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:var(--muted);opacity:1}
+.field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(139,30,22,.15)}
+.field input.invalid{border-color:#b42318}
+.err{color:#b42318;font-size:12px;line-height:16px;min-height:0}
+.form-msg{display:none;border-radius:12px;padding:12px 16px;font-size:14px;line-height:20px;font-weight:600;text-align:center}
+.form-msg.ok{display:block;background:#e7f6ec;color:#146c2e;border:1px solid #b7e3c4}
+.form-msg.bad{display:block;background:#fdecea;color:#b42318;border:1px solid #f5c2bd}
+.btn[disabled]{opacity:.7;cursor:not-allowed;transform:none;box-shadow:none}
+.safe{text-align:center;font-size:14px;line-height:20px;color:var(--muted)}
+
+/* Offer */
+.offer-sec{padding:0 88px 80px}
+.offer{max-width:1104px;margin:0 auto;background:var(--primary);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-height:500px}
+.offer-photo{grid-column:1/span 5;min-height:256px;background:
+  radial-gradient(circle at 50% 50%,#fff3df 0 30%,transparent 31%),
+  radial-gradient(circle at 35% 40%,#f2b84b 0 6%,transparent 7%),
+  radial-gradient(circle at 62% 46%,#c8662a 0 8%,transparent 9%),
+  radial-gradient(circle at 50% 66%,#e8d29a 0 7%,transparent 8%),
+  linear-gradient(160deg,#b8501f,#7a2a14);
+  display:flex;align-items:flex-end;justify-content:flex-start}
+.offer-body{grid-column:6/span 7;padding:32px;display:flex;flex-direction:column;gap:24px;justify-content:center;color:#fff}
+.offer-top{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.tag{background:var(--amber);color:var(--ink);border-radius:9999px;padding:6px 14px;font-weight:600;font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase}
+.big{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:52px;line-height:60px;letter-spacing:-1px;color:var(--amber)}
+.offer h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:36px;line-height:44px;letter-spacing:-.5px;color:#fff}
+.offer .lead{color:var(--pale);margin-top:8px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px}
+.checks .ico{color:var(--amber)}
+.offer .terms{font-size:14px;line-height:20px;color:var(--pale)}
+
+/* Reviews */
+.reviews{background:var(--cream-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:81px 64px}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:#fff;border:1px solid var(--border);border-radius:16px;padding:25px;display:flex;flex-direction:column;gap:24px;box-shadow:var(--shadow-sm)}
+.review-top{display:flex;justify-content:space-between;align-items:center}
+.stars{display:flex;gap:2px;color:var(--amber)}
+.stars .ico{fill:currentColor;stroke:currentColor}
+.quote-mark{color:rgba(139,30,22,.3);width:24px;height:24px}
+.big-ico{width:24px;height:24px}
+.review p{font-size:16px;line-height:24px;margin-top:16px}
+.review-foot{border-top:1px solid var(--border);padding-top:9px;display:flex;align-items:center;gap:16px;margin-top:auto}
+.avatar{width:40px;height:40px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;letter-spacing:.1px;flex:none}
+.avatar.red{background:var(--primary);color:#fff}
+.avatar.amber{background:var(--amber);color:var(--ink)}
+.who strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:16px;line-height:24px}
+.who span{font-size:14px;line-height:20px;color:var(--muted)}
+
+/* FAQ */
+.faq-sec{padding:80px 192px}
+.faq-wrap{max-width:896px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:32px}
+.faq-list{display:flex;flex-direction:column;gap:16px}
+details.faq{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm)}
+details.faq[open]{border-color:var(--primary)}
+details.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:16px;line-height:24px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq[open] summary{color:var(--primary)}
+details.faq summary .chev{width:20px;height:20px;flex:none;transition:transform .2s;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+details.faq[open] summary .chev{transform:rotate(180deg)}
+details.faq .ans{padding:0 24px 24px;color:var(--muted);font-size:16px;line-height:24px}
+
+/* Final CTA */
+.final{background:linear-gradient(135deg,#3a2a24,#242424 60%);position:relative;padding:80px 192px;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:rgba(36,36,36,.7)}
+.final-in{position:relative;max-width:896px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.final h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:40px;line-height:48px;letter-spacing:-.75px;color:#fff}
+.final p{max-width:672px;font-size:18px;line-height:28px;color:var(--cream)}
+.final-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+
+/* Footer */
+.footer{background:var(--ink);border-top:1px solid rgba(206,197,183,.2);padding:81px 64px 96px;color:var(--footer-muted);font-size:14px;line-height:20px}
+.footer .wrap{display:flex;flex-direction:column}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;padding-bottom:49px;border-bottom:1px solid rgba(178,170,157,.2)}
+.foot-col{display:flex;flex-direction:column;gap:16px}
+.foot-brand{display:flex;align-items:center;gap:8px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;line-height:28px}
+.foot-brand .brand-mark{width:36px;height:36px}
+.foot-brand .brand-mark .ico{width:16px;height:16px}
+.tagline{color:var(--amber);font-weight:600;letter-spacing:.1px}
+.foot-col h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:16px;line-height:24px;color:#fff}
+.foot-list{display:flex;flex-direction:column;gap:8px}
+.foot-list li{display:flex;gap:8px;align-items:flex-start}
+.foot-list a:hover{color:#fff}
+.foot-list.links li{padding:2.5px 0 1.5px}
+.foot-list.social li{padding-bottom:4px;align-items:center}
+.foot-list .ico{margin-top:2px}
+.foot-list.social .ico{margin-top:0}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px}
+.foot-bottom .legal{display:flex;gap:24px}
+.foot-bottom a:hover{color:#fff}
+
+/* WhatsApp */
+.wa{position:fixed;right:24px;bottom:24px;z-index:60;background:var(--wa);color:#fff;border-radius:9999px;padding:12px 16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px;box-shadow:var(--shadow-lg)}
+.wa svg{width:20px;height:20px;fill:currentColor}
+.wa:hover{filter:brightness(1.08)}
+
+/* Responsive */
+@media (max-width:1100px){
+  .hero,.form-sec,.offer-sec{padding-left:40px;padding-right:40px}
+  .stats,.reviews,.footer{padding-left:24px;padding-right:24px}
+  .faq-sec,.final{padding-left:40px;padding-right:40px}
+  .hero h1{font-size:44px;line-height:52px}
+  .nav-links{gap:16px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:inline-flex}
+  .hero{padding-top:48px;padding-bottom:48px}
+  .hero-copy,.hero-photo,.form-left,.card,.offer-photo,.offer-body{grid-column:1/-1}
+  .hero-grid,.form-grid{gap:32px}
+  .form-sec{padding-top:56px;padding-bottom:56px}
+  .offer{display:flex;flex-direction:column;min-height:0}
+  .offer-photo{min-height:240px;order:-1}
+  .review-grid{grid-template-columns:1fr}
+  h2.title,.offer h2{font-size:30px;line-height:38px}
+}
+@media (max-width:640px){
+  .hero,.form-sec,.offer-sec,.faq-sec,.final{padding-left:16px;padding-right:16px}
+  .hero h1{font-size:36px;line-height:44px}
+  .lead{font-size:16px;line-height:26px}
+  .nav-right .btn-primary{display:none}
+  .stats,.reviews{padding-top:56px;padding-bottom:56px}
+  .stat-grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .card{padding:24px 20px}
+  .offer-body{padding:24px 20px}
+  .big{font-size:44px;line-height:52px}
+  .faq-sec,.final{padding-top:56px;padding-bottom:56px}
+  .faq-wrap,.final-in{padding:0}
+  details.faq summary{padding:20px}
+  details.faq .ans{padding:0 20px 20px}
+  .final h2{font-size:30px;line-height:38px}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column}
+  .btn{white-space:normal;text-align:center}
+  .wa{right:12px;bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chev{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Shared icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-verified" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </defs>
+</svg>
+
+<!-- 2. STICKY NAVIGATION BAR -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="#home" class="brand" aria-label="Zayka Kitchen home">
+      <span class="brand-mark"><svg class="ico"><use href="#i-utensils"/></svg></span>
+      <span class="brand-name">Zayka Kitchen</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Our Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#enquiry" class="btn btn-primary">Order Now</a>
+      <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Our Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faqs">FAQs</a>
+    <a href="#contact">Contact</a>
+    <a href="#enquiry">Order Now</a>
+  </div>
+</header>
+
+<main id="home">
+
+<!-- 3. HERO SECTION -->
+<section class="hero" id="about">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="pill"><svg class="ico" aria-hidden="true"><use href="#i-verified"/></svg><span class="t">Fresh Food • Quality Service</span></div>
+      <h1>Delicious Food,<br>Delivered Fresh<br>to Your Doorstep!</h1>
+      <p class="lead">Craving something delicious? Enjoy freshly prepared, hygienic, and flavour-packed meals delivered straight to your home. Great food, affordable prices, and convenient ordering – all in one place.</p>
+      <div class="hero-ctas">
+        <a href="#enquiry" class="btn btn-primary">Order Your Food Now <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#services" class="btn btn-secondary">Explore Our Menu</a>
+      </div>
+      <div class="trust" id="services">
+        <div class="trust-item"><span class="icon-circle bg-pale"><svg class="ico"><use href="#i-leaf"/></svg></span>Freshly Prepared Meals</div>
+        <div class="trust-item"><span class="icon-circle bg-amberpale"><svg class="ico"><use href="#i-gem"/></svg></span>Quality Ingredients</div>
+        <div class="trust-item"><span class="icon-circle bg-pale"><svg class="ico"><use href="#i-clock"/></svg></span>On-Time Delivery</div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo" role="img" aria-label="Freshly prepared Indian meal spread featuring saffron biryani, rich curry, chapatis, and fresh sides"><svg class="ico big-ico" aria-hidden="true"><use href="#i-utensils"/></svg></div>
+      <div class="badge badge-1"><svg class="ico"><use href="#i-leaf"/></svg>Fresh &amp; Delicious</div>
+      <div class="badge badge-2"><svg class="ico"><use href="#i-star"/></svg>Made with Quality Ingredients</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ACHIEVEMENT / STATISTICS SECTION -->
+<section class="stats">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title">Our Numbers Speak for Themselves!</h2>
+      <p class="sub">We believe great food creates happy customers. Every meal we serve reflects our commitment to quality, taste, and customer satisfaction.</p>
+    </div>
+    <div class="stat-grid">
+      <article class="stat"><div class="stat-icon"><svg class="ico big-ico" aria-hidden="true"><use href="#i-smile"/></svg></div><div class="stat-num">5,000+</div><div class="stat-label">Happy Customers</div></article>
+      <article class="stat"><div class="stat-icon"><svg class="ico big-ico" aria-hidden="true"><use href="#i-bike"/></svg></div><div class="stat-num">10,000+</div><div class="stat-label">Meals Delivered</div></article>
+      <article class="stat"><div class="stat-icon"><svg class="ico big-ico" aria-hidden="true"><use href="#i-utensils"/></svg></div><div class="stat-num">50+</div><div class="stat-label">Food Varieties</div></article>
+      <article class="stat"><div class="stat-icon"><svg class="ico big-ico" aria-hidden="true"><use href="#i-award"/></svg></div><div class="stat-num">100%</div><div class="stat-label">Commitment to Quality</div></article>
+    </div>
+    <p class="note">Sample milestone figures shown above can be updated directly with your verified kitchen metrics.</p>
+  </div>
+</section>
+
+<!-- 5. LEAD GENERATION FORM SECTION -->
+<section class="form-sec" id="enquiry">
+  <div class="form-grid">
+    <div class="form-left">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <h2 class="title">Let's Get Your<br>Favourite Food to You!</h2>
+        <p class="lead">Tell us what you're craving. Share your details, and our team will contact you to help you place your order.</p>
+      </div>
+      <ul class="benefits">
+        <li class="benefit"><span class="icon-circle bg-pale" style="width:40px;height:40px"><svg class="ico"><use href="#i-bolt"/></svg></span>Quick and easy ordering.</li>
+        <li class="benefit"><span class="icon-circle bg-amberpale" style="width:40px;height:40px"><svg class="ico"><use href="#i-heart"/></svg></span>Delicious food options.</li>
+        <li class="benefit"><span class="icon-circle bg-pale" style="width:40px;height:40px"><svg class="ico"><use href="#i-headset"/></svg></span>Friendly customer support.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h3>Get Started Today!</h3>
+        <p class="small">Fill in your details below and we will call or message you right away.</p>
+      </div>
+      <form id="leadForm" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" placeholder="e.g., Priya Deshmukh" autocomplete="name" required>
+            <span class="err" id="err-name"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required>
+            <span class="err" id="err-phone"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="priya@example.com" autocomplete="email" required>
+          <span class="err" id="err-email"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Submit Your Enquiry</button>
+        <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+        <p class="safe">Your information is safe with us. We'll contact you only regarding your food enquiry.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SPECIAL ₹1 INTRODUCTORY OFFER SECTION -->
+<section class="offer-sec">
+  <div class="offer">
+    <div class="offer-photo" role="img" aria-label="Tasting thali plate with saffron rice, paneer butter masala, dal, and warm chapati"></div>
+    <div class="offer-body">
+      <div class="offer-top">
+        <span class="tag">Limited Introductory Offer</span>
+        <span class="big">₹1</span>
+      </div>
+      <div>
+        <h2>Experience Our Food for Just ₹1!</h2>
+        <p class="lead">Not sure what to order? Take the first step towards discovering your favourite meal with our exclusive ₹1 introductory offer.</p>
+      </div>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Discover our food quality.</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Experience our service.</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Explore delicious food options.</li>
+      </ul>
+      <div>
+        <a class="btn btn-amber" id="offerBtn" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Grab Your ₹1 Offer Now! <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="terms">*Offer terms, eligibility, and tasting portion details are confirmed with our team upon enquiry.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CUSTOMER REVIEWS / TESTIMONIALS SECTION -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="title">Don't Just Take Our Word for It!</h2>
+      <p class="sub">Our customers are at the heart of everything we do. Here's what people have to say about their experience with our food and delivery service.</p>
+    </div>
+    <div class="review-grid">
+      <article class="review">
+        <div>
+          <div class="review-top">
+            <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+            <svg class="ico quote-mark" aria-hidden="true"><use href="#i-quote"/></svg>
+          </div>
+          <p>"The food was delicious, fresh, and delivered on time. Definitely ordering again!"</p>
+        </div>
+        <div class="review-foot"><span class="avatar red">AS</span><div class="who"><strong>Ananya Sharma</strong><span>Sample Customer Feedback</span></div></div>
+      </article>
+      <article class="review">
+        <div>
+          <div class="review-top">
+            <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+            <svg class="ico quote-mark" aria-hidden="true"><use href="#i-quote"/></svg>
+          </div>
+          <p>"Amazing taste and great service. The food quality exceeded my expectations."</p>
+        </div>
+        <div class="review-foot"><span class="avatar amber">RK</span><div class="who"><strong>Rohan Kulkarni</strong><span>Sample Customer Feedback</span></div></div>
+      </article>
+      <article class="review">
+        <div>
+          <div class="review-top">
+            <div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div>
+            <svg class="ico quote-mark" aria-hidden="true"><use href="#i-quote"/></svg>
+          </div>
+          <p>"Affordable prices, tasty meals, and a smooth ordering experience. Highly recommended!"</p>
+        </div>
+        <div class="review-foot"><span class="avatar red">MN</span><div class="who"><strong>Meera Nair</strong><span>Sample Customer Feedback</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ SECTION -->
+<section class="faq-sec" id="faqs">
+  <div class="faq-wrap">
+    <div class="section-head" style="max-width:none">
+      <h2 class="title">Got Questions? We've Got Answers!</h2>
+      <p class="sub">Find answers to common questions about our food, ordering process, and delivery service.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>How can I place an order?<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ans">You can place an order through our website or contact our team directly using the provided phone number.</div>
+      </details>
+      <details class="faq">
+        <summary>Do you provide home delivery?<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ans">Yes, we deliver freshly prepared meals to your doorstep. Share your delivery location with our team when you enquire.</div>
+      </details>
+      <details class="faq">
+        <summary>Is your food freshly prepared?<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ans">Yes, every meal is prepared fresh using quality ingredients and packed hygienically before delivery.</div>
+      </details>
+      <details class="faq">
+        <summary>Do you offer vegetarian and non-vegetarian options?<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ans">Yes, we offer both vegetarian and non-vegetarian dishes. Our team will help you choose based on your preference.</div>
+      </details>
+      <details class="faq">
+        <summary>Can I place bulk or party orders?<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ans">Yes, bulk and party orders are welcome. Contact our team in advance so we can plan quantities and delivery time.</div>
+      </details>
+      <details class="faq">
+        <summary>How can I know the delivery time?<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ans">Our team will confirm the estimated delivery time when your order is placed.</div>
+      </details>
+      <details class="faq">
+        <summary>How does the ₹1 offer work?<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ans">Click the ₹1 offer button to complete the ₹1 payment. Offer terms, eligibility, and tasting portion details are confirmed with our team upon enquiry.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FINAL CTA SECTION -->
+<section class="final">
+  <div class="final-in">
+    <h2>Good Food Is Just One Click Away!</h2>
+    <p>Don't wait for your cravings to take over. Order delicious food today and enjoy the convenience of having your favourite meals delivered to your doorstep.</p>
+    <div class="final-btns">
+      <a href="#enquiry" class="btn btn-primary" style="box-shadow:var(--shadow-md);padding:12px 32px">Order Now</a>
+      <a href="#contact" class="btn btn-white">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 10. FOOTER SECTION -->
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand"><span class="brand-mark"><svg class="ico"><use href="#i-utensils"/></svg></span>Zayka Kitchen</div>
+        <p class="tagline">Fresh Food. Great Taste. Happy Moments.</p>
+        <p>We are passionate about serving delicious food and making every customer's dining experience convenient. From preparing quality meals to delivering them to your doorstep, we're here to satisfy your cravings.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Quick Links</h3>
+        <ul class="foot-list links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#reviews">Customer Reviews</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Contact Information</h3>
+        <ul class="foot-list">
+          <li><svg class="ico"><use href="#i-phone"/></svg><span>+91 98765 43210</span></li>
+          <li><svg class="ico"><use href="#i-mail"/></svg><span>orders@zaykakitchen.com</span></li>
+          <li><svg class="ico"><use href="#i-pin"/></svg><span>42 Spice Garden Road,<br>Indiranagar, Bengaluru</span></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Follow Us</h3>
+        <ul class="foot-list social">
+          <li><a href="#" style="display:flex;gap:8px;align-items:center"><svg class="ico"><use href="#i-insta"/></svg>Instagram</a></li>
+          <li><a href="#" style="display:flex;gap:8px;align-items:center"><svg class="ico"><use href="#i-fb"/></svg>Facebook</a></li>
+          <li><a href="#" style="display:flex;gap:8px;align-items:center"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Zayka Kitchen. All Rights Reserved.</p>
+      <div class="legal"><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.21 4.24-9.45 9.46-9.45 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.77 6.68c0 5.21-4.24 9.46-9.44 9.46zM20.52 3.45A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+  WhatsApp Us
+</a>
+
+<script>
+(function () {
+  // Apps Script web app URL (deployed)
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwjgFakbfwgEWLiZWX9vrfW-Rjdfzv3wWPg5yY_pgqHyEjKhZOe4J6vDmQCCXdSVHMjHQ/exec";
+
+  var form = document.getElementById("leadForm");
+  var btn = document.getElementById("submitBtn");
+  var msg = document.getElementById("formMsg");
+  var BTN_TEXT = btn.textContent;
+
+  // Mobile menu
+  var menuBtn = document.getElementById("menuBtn");
+  var menu = document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click", function () {
+    var open = menu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+  });
+
+  function setError(id, text) {
+    var input = document.getElementById(id);
+    document.getElementById("err-" + id).textContent = text || "";
+    input.classList.toggle("invalid", !!text);
+  }
+
+  function validate(name, email, phone) {
+    var ok = true;
+    setError("name", ""); setError("email", ""); setError("phone", "");
+    if (name.length < 2) { setError("name", "Please enter your full name."); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError("email", "Please enter a valid email address."); ok = false; }
+    if (phone.replace(/\D/g, "").length < 10) { setError("phone", "Please enter a valid mobile number."); ok = false; }
+    return ok;
+  }
+
+  function resetBtn() { btn.disabled = false; btn.textContent = BTN_TEXT; }
+
+  function showSuccess() {
+    resetBtn();
+    form.reset();
+    msg.className = "form-msg ok";
+    msg.textContent = "Thank you! Your enquiry has been received. Our team will contact you shortly.";
+  }
+
+  function showError() {
+    resetBtn();
+    msg.className = "form-msg bad";
+    msg.textContent = "Something went wrong. Please try again or WhatsApp us.";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.className = "form-msg";
+    msg.textContent = "";
+
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    if (!validate(name, email, phone)) return;
+
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+
+    var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+})();
+</script>
+</body>
+</html>
